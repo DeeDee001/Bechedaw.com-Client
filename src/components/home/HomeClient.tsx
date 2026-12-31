@@ -218,64 +218,36 @@ export function HomeClient() {
             </div>
           </motion.div>
 
-          {/* Right Visual — Real Photographic Marketplace Collage */}
+          {/* Right Visual — Real Photographic Marketplace Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, delay: 0.08 }}
-            className="grid grid-cols-2 gap-3.5 lg:col-span-5"
+            className="space-y-3.5 lg:col-span-5"
           >
-            <div className="space-y-3.5">
-              <div className="overflow-hidden rounded-xl border border-[#E2DFD5] bg-[#EFEDE6]">
-                <img
-                  src="https://images.unsplash.com/photo-1611186871348-b1ce96e52c9?auto=format&fit=crop&w=700&q=80"
-                  alt="Pre-owned laptops and tech"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                <div className="bg-white px-3 py-2.5">
-                  <p className="text-xs font-bold text-[#171918]">
-                    Inspected Laptops & Tech
-                  </p>
-                  <p className="text-[11px] text-[#5C615E]">
-                    Verified seller listings
-                  </p>
-                </div>
+            <div className="overflow-hidden rounded-xl border border-[#E2DFD5] bg-[#F6F5F0] p-4">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0D5C46]">
+                <Sparkles className="h-4 w-4 text-[#D95D24]" />
+                AI Shopping Helper
               </div>
-              <div className="overflow-hidden rounded-xl border border-[#E2DFD5] bg-[#0D5C46] p-4 text-white">
-                <p className="text-xs font-semibold text-emerald-200 uppercase">
-                  Escrow-Style Safety
-                </p>
-                <p className="mt-1 text-base font-bold leading-snug">
-                  Admin-moderated ads & Stripe-verified checkout.
-                </p>
-              </div>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#4E534F]">
+                Ask Bechedaw Assistant for items by budget and city in plain
+                language.
+              </p>
             </div>
-
-            <div className="space-y-3.5 pt-6">
-              <div className="overflow-hidden rounded-xl border border-[#E2DFD5] bg-[#F6F5F0] p-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0D5C46]">
-                  <Sparkles className="h-4 w-4 text-[#D95D24]" />
-                  AI Shopping Helper
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4E534F]">
-                  Ask Bechedaw Assistant for items by budget and city in plain
-                  language.
+            <div className="overflow-hidden rounded-xl border border-[#E2DFD5] bg-[#EFEDE6]">
+              <img
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80"
+                alt="Pre-owned home furniture"
+                className="aspect-[16/10] w-full object-cover"
+              />
+              <div className="bg-white px-4 py-3">
+                <p className="text-xs font-bold text-[#171918]">
+                  Furniture & Home Goods
                 </p>
-              </div>
-              <div className="overflow-hidden rounded-xl border border-[#E2DFD5] bg-[#EFEDE6]">
-                <img
-                  src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80"
-                  alt="Pre-owned home furniture"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-                <div className="bg-white px-3 py-2.5">
-                  <p className="text-xs font-bold text-[#171918]">
-                    Furniture & Home Goods
-                  </p>
-                  <p className="text-[11px] text-[#5C615E]">
-                    Local pickup or delivery
-                  </p>
-                </div>
+                <p className="text-[11px] text-[#5C615E]">
+                  Local pickup or delivery
+                </p>
               </div>
             </div>
           </motion.div>
