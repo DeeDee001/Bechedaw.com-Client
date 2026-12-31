@@ -3,36 +3,17 @@ import { betterAuth } from "better-auth";
 import { jwt } from "better-auth/plugins";
 import { MongoClient } from "mongodb";
 
-let cachedAuth: ReturnType<typeof betterAuth> | null = null;
-let cachedClient: MongoClient | null = null;
-
-export function getAuth() {
-  if (cachedAuth) return cachedAuth;
-
-  const mongoUri = process.env.MONGODB_URI?.trim();
-  if (!mongoUri) {
-    throw new Error(
-      "MONGODB_URI is not configured in .env. Please add your MongoDB connection string."
-    );
-  }
-
-  const dbName = process.env.MONGODB_DB_NAME?.trim() || "bechedaw";
-  const baseURL =
-    process.env.BETTER_AUTH_URL?.trim() ||
-    process.env.NEXT_PUBLIC_APP_URL?.trim() ||
-    "http://localhost:3000";
-
-  if (!cachedClient) {
-    cachedClient = new MongoClient(mongoUri);
-  }
-  const db = cachedClient.db(dbName);
-
+function createAuthInstance(
+  db: ReturnType<MongoClient["db"]>,
+  client: MongoClient,
+  baseURL: string
+) {
   const googleId = process.env.GOOGLE_CLIENT_ID?.trim();
   const googleSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
 
-  cachedAuth = betterAuth({
+  return betterAuth({
     database: mongodbAdapter(db, {
-      client: cachedClient,
+      client,
     }),
     secret: process.env.BETTER_AUTH_SECRET?.trim() || undefined,
     baseURL,
@@ -157,6 +138,32 @@ export function getAuth() {
       }),
     ],
   });
+}
 
+let cachedAuth: ReturnType<typeof createAuthInstance> | null = null;
+let cachedClient: MongoClient | null = null;
+
+export function getAuth() {
+  if (cachedAuth) return cachedAuth;
+
+  const mongoUri = process.env.MONGODB_URI?.trim();
+  if (!mongoUri) {
+    throw new Error(
+      "MONGODB_URI is not configured in .env. Please add your MongoDB connection string."
+    );
+  }
+
+  const dbName = process.env.MONGODB_DB_NAME?.trim() || "bechedaw";
+  const baseURL =
+    process.env.BETTER_AUTH_URL?.trim() ||
+    process.env.NEXT_PUBLIC_APP_URL?.trim() ||
+    "http://localhost:3000";
+
+  if (!cachedClient) {
+    cachedClient = new MongoClient(mongoUri);
+  }
+  const db = cachedClient.db(dbName);
+
+  cachedAuth = createAuthInstance(db, cachedClient, baseURL);
   return cachedAuth;
 }
