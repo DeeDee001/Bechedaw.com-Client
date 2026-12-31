@@ -3,8 +3,8 @@
 Frontend web application for **Bechedaw.com**, a verified community buy-and-sell marketplace for pre-owned goods. Built with Next.js (App Router), TypeScript, Tailwind CSS v4, Framer Motion, Recharts, and BetterAuth (MongoDB Adapter + JWT Plugin).
 
 ## Live URL
-- Live Marketplace URL: _(Add deployed Vercel/Netlify client URL after deployment)_
-- Backend API URL: _(Add deployed Express API URL after deployment)_
+- Live Marketplace URL: https://bechedaw-com-client-omega.vercel.app
+- Backend API URL: https://bechedaw-com-server-tau.vercel.app
 
 ## Key Features
 - **Marketplace Storefront**: Editorial marketplace Home page, Category directory, Advanced Search & Filter page (search, category, min/max price, condition, location, sort, pagination), and Listing Detail gallery.
